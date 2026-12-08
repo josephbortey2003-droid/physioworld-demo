@@ -104,7 +104,15 @@ footer{padding:24px 5vw;font-size:var(--s1);color:var(--mut);display:flex;justif
 @media(max-width:900px){
  nav{position:fixed;inset:66px 0 auto 0;flex-direction:column;align-items:flex-start;padding:24px 6vw 32px;background:#fff;font-size:var(--s3);transform:translateY(-130%);transition:.35s;border-bottom:1px solid var(--line)}
  nav.open{transform:none}.burger{display:block}
- .hero{grid-template-columns:1fr;min-height:0}.blob{max-height:none;width:92%;justify-self:center}
+ .hero{display:flex;align-items:flex-end;position:relative;min-height:calc(100svh - 66px);padding:0 6vw 30px;overflow:hidden;background:#0b2f6b}
+ .hero>div:first-child{position:relative;z-index:2;color:#fff}
+ .blob{position:absolute;inset:0;max-height:none;aspect-ratio:auto;width:100%;height:100%;justify-self:stretch}
+ .blob .shape{border-radius:0;animation:none;box-shadow:none}.blob .dot{display:none}
+ .blob .chip{left:6vw;bottom:auto;top:18px;z-index:3}
+ .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,32,74,.96) 0%,rgba(8,32,74,.8) 44%,rgba(8,32,74,.1) 72%,rgba(8,32,74,0));pointer-events:none;z-index:1}
+ .hero h1{color:#fff;font-size:58px;margin-bottom:16px}.hero h1 em{color:#7fd0ff}
+ .hero p{color:#e6f1fb;font-size:18px;margin-bottom:20px}
+ .hero .btn.o{color:#fff;border-color:#fff}
  .map,.book{grid-template-columns:1fr}.fig{max-width:250px}
  .clinic .t,.clinic .f1,.clinic .f2,.clinic .f3{grid-column:span 12}.clinic .f2{aspect-ratio:4/3}
 }
